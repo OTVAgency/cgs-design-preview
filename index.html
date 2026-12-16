@@ -114,7 +114,7 @@ footer.site{text-align:center;font-size:13px;color:#6b7a90;padding:32px 16px}
 .agreement-accept>label input{margin-top:4px;width:auto}
 input[readonly]{background:#f0f3f8;color:#4a5568}
 #agreement-scope{font-weight:600}
-.pdf-block{margin-top:20px;padding-top:18px;border-top:1px solid #e2e8f0}
+.pdf-block{margin:12px 0 0;padding-top:4px}
 .pdf-block h3{margin:0 0 8px;font-size:17px}
 .pdf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .pdf-view{border:1px solid #d0d7e2;border-radius:10px;overflow:hidden;background:#f4f6f9}
@@ -126,33 +126,25 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 .sig-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .sig-hint{font-size:13px;color:#5c677a;margin:0 0 8px}
 .sign-ok{font-size:14px;color:#0d5c2e;background:#ecf9f0;border:1px solid #b8e6c8;border-radius:8px;padding:10px 14px;margin-top:12px;display:none}
+.progress-steps{margin-top:16px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:#5c677a}
+.progress-steps li{background:#eef1f6;border:1px solid #dde3ec;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.progress-steps li span{font-weight:700;color:#1a2332;margin-right:4px}
+.pdf-frame-host iframe{scroll-margin:0}
 </style>
 </head>
 <body>
 <header class="site"><div class="wrap"><div><div class="otv">OTV Agency</div><h1>Comfortable Growth Solutions</h1></div><div class="otv">For Norman Harris</div></div></header>
 <div class="wrap">
 <section class="intro">
-<p>Hi Norman — Cory at OTV Agency put this together for you. Work through the <strong>eight steps</strong> below. Your choices stay on your device until you sign; then you can download your signed PDF and we receive a copy automatically when intake is connected.</p>
-<p>Please choose one package, one logo, one landing page style, confirm your domain preference, fill in business details, review the Scope of Work and Services Agreement PDFs, sign on the page, and use the summary if you need to email Cory separately (<a href="mailto:cory@otv.agency">cory@otv.agency</a>).</p>
-</section>
-
-<section class="step" id="step-package">
-<div class="num">Step 1</div>
-<h2>Choose your package</h2>
-<p class="lead">Both options include your website build. Pick the level of brand support you want.</p>
-<fieldset class="options cols-2">
-<div class="card"><label><input type="radio" name="package" value="A"> <h3>Option A — $250 total</h3>
-<p class="meta">Simple logo and one-page website.</p>
-<ul><li>One selected logo refined for web use</li><li>One-page website in your chosen style</li></ul></label></div>
-<div class="card"><label><input type="radio" name="package" value="B"> <h3>Option B — $450 total</h3>
-<p class="meta">Website plus a full brand kit.</p>
-<ul><li>Everything in Option A</li><li>Three logo concepts, two revision rounds on your pick</li><li>Logo variations, editable files, one-page brand guide</li></ul></label></div>
-</fieldset>
-<p class="meta" style="margin-top:14px">Target completion <strong>December 27</strong> if you accept promptly and return feedback quickly.</p>
+<p>Hi Norman — Cory at OTV Agency put this together for you. Work through the <strong>eight steps</strong> below in order. Your choices stay on your device until you sign; then you can download your signed PDF and we receive a copy automatically.</p>
+<p>Start with logo and site direction, then confirm domain and business details, choose your package and review the matching PDFs, sign, and use the summary if you need to email Cory separately (<a href="mailto:cory@otv.agency">cory@otv.agency</a>).</p>
+<ol class="progress-steps" aria-label="Review progress">
+<li><span>1</span>Logo</li><li><span>2</span>Landing style</li><li><span>3</span>Domain</li><li><span>4</span>Business details</li><li><span>5</span>Package</li><li><span>6</span>Agreement PDFs</li><li><span>7</span>Sign</li><li><span>8</span>Summary</li>
+</ol>
 </section>
 
 <section class="step" id="step-logo">
-<div class="num">Step 2</div>
+<div class="num">Step 1</div>
 <h2>Choose your logo</h2>
 <p class="lead">Three Elevation directions from your brand boards. Each is shown on light and dark backgrounds, with a browser-tab size preview.</p>
 <fieldset class="options logo-grid">
@@ -175,9 +167,9 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 </section>
 
 <section class="step" id="step-style">
-<div class="num">Step 3</div>
+<div class="num">Step 2</div>
 <h2>Choose your landing page style</h2>
-<p class="lead">Elevation layouts for your one-page site. Headline: <strong>Elevate your brand. Your event. Your business.</strong> Suggested tagline: <em>Making Elevation Normal</em> (you can confirm or change it in Step 5).</p>
+<p class="lead">Elevation layouts for your one-page site. Headline: <strong>Elevate your brand. Your event. Your business.</strong> Suggested tagline: <em>Making Elevation Normal</em> (you can confirm or change it in Step 4).</p>
 <fieldset>
 <div class="options cols-3" style="margin-bottom:14px">
 <div class="card"><label><input type="radio" name="style" value="a"> <h3>Concept A</h3><p class="meta">Navy &amp; teal · portrait-led · professional</p></label></div>
@@ -193,7 +185,7 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 </section>
 
 <section class="step" id="step-domain">
-<div class="num">Step 4</div>
+<div class="num">Step 3</div>
 <h2>Domain name</h2>
 <p class="lead">We recommend <strong>comfortablegrowthsolutions.com</strong>. OTV will check availability and register it at cost through SiteGround. Hosting on that account is included for <strong>90 days</strong> after launch.</p>
 <fieldset class="options">
@@ -204,7 +196,7 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 </section>
 
 <section class="step" id="step-details">
-<div class="num">Step 5</div>
+<div class="num">Step 4</div>
 <h2>Business details for your site</h2>
 <p class="lead">Confirm or edit what should appear on the live page. Defaults match the Elevation service pillars below.</p>
 <div class="field"><label for="tagline">Tagline (footer / secondary line on the site)</label><input type="text" id="tagline" name="tagline" value="Making Elevation Normal" placeholder="Suggested: Making Elevation Normal — edit if you prefer something else"></div>
@@ -217,11 +209,41 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 <div class="field"><label for="service_notes">Notes on services or other copy</label><textarea id="service_notes" name="service_notes" placeholder="Optional — tell us what to change, add, or remove."></textarea></div>
 </section>
 
+<section class="step" id="step-package">
+<div class="num">Step 5</div>
+<h2>Choose your package</h2>
+<p class="lead">Both options include your website build. Pick the level of brand support you want — the Scope of Work and Services Agreement PDFs in Step 6 update as soon as you choose.</p>
+<fieldset class="options cols-2">
+<div class="card"><label><input type="radio" name="package" value="A"> <h3>Option A — $250 total</h3>
+<p class="meta">Simple logo and one-page website.</p>
+<ul><li>One selected logo refined for web use</li><li>One-page website in your chosen style</li></ul></label></div>
+<div class="card"><label><input type="radio" name="package" value="B"> <h3>Option B — $450 total</h3>
+<p class="meta">Website plus a full brand kit.</p>
+<ul><li>Everything in Option A</li><li>Three logo concepts, two revision rounds on your pick</li><li>Logo variations, editable files, one-page brand guide</li></ul></label></div>
+</fieldset>
+<p class="meta" style="margin-top:14px">Target completion <strong>December 27</strong> if you accept promptly and return feedback quickly.</p>
+</section>
+
 <section class="step" id="step-agreement">
 <div class="num">Step 6</div>
-<h2>Services agreement (draft)</h2>
+<h2>Scope of Work &amp; Services Agreement</h2>
 <p class="draft-note">Draft for review. Final agreement sent for signature after your choices are confirmed.</p>
-<p class="lead">Plain-language summary of OTV’s services agreement for this project. Open each section to read. Scope matches the package you chose in Step 1.</p>
+<p class="lead">PDFs for your package from Step 5 appear below, then a plain-language draft you can expand if you want more detail.</p>
+<p class="meta" id="pdf-pick-package">Select a package in Step 5 above to load your PDFs here.</p>
+<div class="pdf-block" id="pdf-block" hidden>
+<h3>Scope of Work &amp; Services Agreement (PDF)</h3>
+<p class="meta">These PDFs match the package you chose in Step 5. Open inline or download, then continue to Step 7 to sign.</p>
+<div class="pdf-tabs">
+<button type="button" class="btn" id="pdf-tab-sow" aria-pressed="true">Scope of Work</button>
+<button type="button" class="btn" id="pdf-tab-agreement" aria-pressed="false">Services Agreement</button>
+</div>
+<div class="pdf-view pdf-frame-host"><iframe id="pdf-frame" title="Agreement PDF preview" tabindex="-1"></iframe></div>
+<div class="pdf-downloads">
+<a class="btn" id="pdf-dl-sow" href="#" download>Download Scope of Work</a>
+<a class="btn" id="pdf-dl-agreement" href="#" download>Download Services Agreement</a>
+</div>
+</div>
+<p class="meta" style="margin-top:20px"><strong>Draft terms (optional read-through)</strong></p>
 <div class="terms" id="terms-root">
 <p class="meta"><strong>Status:</strong> Draft — plain language, not yet attorney-reviewed. Highlighted items are <span class="ph">to confirm</span> with Cory or your attorney before signing the final agreement.</p>
 <details open>
@@ -234,7 +256,7 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 <details>
 <summary>1. Scope of work</summary>
 <div class="terms-body">
-<p id="agreement-scope">Select a package in Step 1 to see your scope here.</p>
+<p id="agreement-scope">Select a package in Step 5 to see your scope here.</p>
 <p>Anything not listed in your package isn’t included unless we agree to it in writing later.</p>
 </div>
 </details>
@@ -279,20 +301,6 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 </div>
 </details>
 </div>
-<div class="pdf-block" id="pdf-block" hidden>
-<h3>Scope of Work &amp; Services Agreement (PDF)</h3>
-<p class="meta">These PDFs match the package you chose in Step 1. Open inline or download, then continue to Step 7 to sign.</p>
-<div class="pdf-tabs">
-<button type="button" class="btn" id="pdf-tab-sow" aria-pressed="true">Scope of Work</button>
-<button type="button" class="btn" id="pdf-tab-agreement" aria-pressed="false">Services Agreement</button>
-</div>
-<div class="pdf-view"><iframe id="pdf-frame" title="Agreement PDF preview"></iframe></div>
-<div class="pdf-downloads">
-<a class="btn" id="pdf-dl-sow" href="#" download>Download Scope of Work</a>
-<a class="btn" id="pdf-dl-agreement" href="#" download>Download Services Agreement</a>
-</div>
-</div>
-<p class="meta" id="pdf-pick-package" style="margin-top:16px">Select a package in Step 1 to load your PDFs here.</p>
 </section>
 
 <section class="step" id="step-sign">
@@ -385,6 +393,15 @@ function pdfPathsForPackage(p){
     agreement:`${PDF_BASE}/cgs-agreement-option-${k}.pdf`
   };
 }
+let pdfFrameSrc='';
+function keepScroll(fn){
+  const y=window.scrollY;
+  fn();
+  const restore=()=>window.scrollTo({top:y,left:0,behavior:'instant'});
+  restore();
+  requestAnimationFrame(restore);
+  setTimeout(restore,50);
+}
 function updatePdfUi(){
   const p=val('package');
   const paths=pdfPathsForPackage(p);
@@ -398,7 +415,13 @@ function updatePdfUi(){
   $('#pdf-dl-sow').href=paths.sow;
   $('#pdf-dl-agreement').href=paths.agreement;
   const showSow=$('#pdf-tab-sow').getAttribute('aria-pressed')==='true';
-  $('#pdf-frame').src=showSow?paths.sow:paths.agreement;
+  const nextSrc=showSow?paths.sow:paths.agreement;
+  if(pdfFrameSrc!==nextSrc){
+    pdfFrameSrc=nextSrc;
+    const frame=$('#pdf-frame');
+    frame.removeAttribute('src');
+    frame.src=nextSrc;
+  }
 }
 function buildAgreementSummary(g){
   if(!g.signed_at&&!g.sign_agree)return'Agreement: not yet signed';
@@ -412,8 +435,6 @@ Payment: invoice from OTV (PayPal or Cash App) on completion before delivery`;
 function buildSummary(){
   const g=gather();
   return`Comfortable Growth Solutions — choices from Norman Harris
-
-Package: ${labelPackage(g.package)}
 
 Logo: ${labelLogo(g.logo)}
 
@@ -431,6 +452,8 @@ Service sections to include: ${g.services}
 Service / copy notes:
 ${g.service_notes||'(none)'}
 
+Package: ${labelPackage(g.package)}
+
 ${buildAgreementSummary(g)}
 
 ---
@@ -439,7 +462,7 @@ Next step: Once you confirm, we get started and send the invoice when it's done.
 }
 function updateAgreementTerms(){
   const p=val('package');
-  $('#agreement-scope').textContent=p?(PKG_SCOPE[p]||'Select a package in Step 1 to see your scope here.'):'Select a package in Step 1 to see your scope here.';
+  $('#agreement-scope').textContent=p?(PKG_SCOPE[p]||'Select a package in Step 5 to see your scope here.'):'Select a package in Step 5 to see your scope here.';
 }
 function setSignDate(){
   const d=new Date();
@@ -558,7 +581,7 @@ function mailtoFallback(choices){
 async function submitSigned(){
   const g=gather();
   $('#status').textContent='';
-  if(!g.package){$('#status').textContent='Choose package A or B in Step 1 first.';return}
+  if(!g.package){$('#status').textContent='Choose package A or B in Step 5 first.';return}
   if(!g.sign_name){$('#status').textContent='Enter your full legal name in Step 7.';return}
   if(!$('#sign_agree').checked){$('#status').textContent='Check the agreement box in Step 7.';return}
   if(sigEmpty){$('#status').textContent='Draw your signature on the pad.';return}
@@ -601,14 +624,18 @@ async function submitSigned(){
   }finally{$('#sign-submit').disabled=false;}
 }
 $('#sign-submit').onclick=submitSigned;
-$('#pdf-tab-sow').onclick=()=>{$('#pdf-tab-sow').setAttribute('aria-pressed','true');$('#pdf-tab-agreement').setAttribute('aria-pressed','false');updatePdfUi()};
-$('#pdf-tab-agreement').onclick=()=>{$('#pdf-tab-sow').setAttribute('aria-pressed','false');$('#pdf-tab-agreement').setAttribute('aria-pressed','true');updatePdfUi()};
+$('#pdf-tab-sow').onclick=()=>keepScroll(()=>{$('#pdf-tab-sow').setAttribute('aria-pressed','true');$('#pdf-tab-agreement').setAttribute('aria-pressed','false');pdfFrameSrc='';updatePdfUi()});
+$('#pdf-tab-agreement').onclick=()=>keepScroll(()=>{$('#pdf-tab-sow').setAttribute('aria-pressed','false');$('#pdf-tab-agreement').setAttribute('aria-pressed','true');pdfFrameSrc='';updatePdfUi()});
 setSignDate();
 window.addEventListener('resize',sigResize);
 sigResize();
 const st=loadState();applyState(st);updateAgreementTerms();updatePdfUi();
 $$('input,textarea').forEach(el=>{
-  el.addEventListener('change',()=>{saveState();renderSummary();if(el.name==='package'){updateAgreementTerms();updatePdfUi()}if(el.name==='style'){const s=val('style');styleKey=s==='style1'?'c':s==='style2'?'a':s;syncStyleButtons();showPreview()}});
+  el.addEventListener('change',()=>keepScroll(()=>{
+    saveState();renderSummary();
+    if(el.name==='package'){updateAgreementTerms();updatePdfUi()}
+    if(el.name==='style'){const s=val('style');styleKey=s==='style1'?'c':s==='style2'?'a':s;syncStyleButtons();showPreview()}
+  }));
   el.addEventListener('input',()=>{saveState();renderSummary()});
 });
 function pickStyle(id){styleKey=id;const r=$(`input[name="style"][value="${id}"]`);if(r)r.checked=true;syncStyleButtons();showPreview();saveState();renderSummary()}
