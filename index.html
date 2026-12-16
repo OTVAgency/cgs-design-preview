@@ -358,6 +358,7 @@ const photo='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBoRXhpZgAATU0A
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PDF_BASE='assets/pdf';
 const INTAKE_URL='https://cgs-intake.cory-3b3.workers.dev';
+const TEST_MODE=new URLSearchParams(location.search).get('test')==='1';
 const key='otv.cgs.client-review.v5';
 let styleKey='a', mobile=false;
 const styleLabels={a:'Concept A (navy & teal, portrait-led)',b:'Concept B (burgundy & copper, executive)',c:'Concept C (royal blue, modern growth)'};
@@ -617,6 +618,11 @@ function downloadSignedCopy(){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=fname;a.click();URL.revokeObjectURL(a.href);
 }
+function intakeSignerName(raw){
+  let name=(raw||'').trim();
+  if(TEST_MODE&&!/^TEST/i.test(name))name=`TEST ${name}`.trim();
+  return name;
+}
 async function submitSigned(){
   const g=gather();
   $('#status').textContent='';
@@ -624,6 +630,8 @@ async function submitSigned(){
   if(!g.sign_name){$('#status').textContent='Enter your full legal name in Step 7.';return}
   if(!$('#sign_agree').checked){$('#status').textContent='Check the agreement box in Step 7.';return}
   if(sigEmpty){$('#status').textContent='Draw your signature on the pad.';return}
+  g.sign_name=intakeSignerName(g.sign_name);
+  $('#sign_name').value=g.sign_name;
   $('#sign-submit').disabled=true;$('#status').textContent='Building signed PDF…';
   try{
     const pdfBytes=await buildSignedPdf(g);
@@ -640,9 +648,12 @@ async function submitSigned(){
       fd.append('pdf',new File([pdfBytes],fname,{type:'application/pdf'}));
       fd.append('choices',choices);
       fd.append('signer',g.sign_name);
+      if(TEST_MODE)fd.append('test','true');
       const res=await fetch(INTAKE_URL,{method:'POST',body:fd});
       const data=await res.json().catch(()=>({}));
-      window.__intakeOk=!!(res.ok&&data.ok);
+      window.__intakeResponse=data;
+      window.__submissionId=data.id||'';
+      window.__intakeOk=!!(res.ok&&data.ok&&data.stored);
     }else{window.__intakeOk=false;}
     if(window.__intakeOk){
       $('#status').textContent='Signed — your copy downloaded and OTV has received it.';
