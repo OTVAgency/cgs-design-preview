@@ -189,7 +189,7 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 <section class="step" id="step-domain">
 <div class="num">Step 3</div>
 <h2>Domain name</h2>
-<p class="lead">We recommend <strong>comfortablegrowthsolutions.com</strong>. OTV will check availability and register it at cost through SiteGround. Hosting on that account is included for <strong>90 days</strong> after launch.</p>
+<p class="lead">We recommend <strong>comfortablegrowthsolutions.com</strong>. Domain (<strong>comfortablegrowthsolutions.com</strong>) is <strong>billed separately at cost</strong>, estimated <strong>$11.99</strong> for year one and <strong>$22.99/year</strong> after, <strong>only with your written approval</strong> before purchase. SiteGround hosting is included for <strong>90 calendar days</strong> after launch.</p>
 <fieldset class="options">
 <div class="card"><label><input type="radio" name="domain" value="yes"> Yes — use <strong>comfortablegrowthsolutions.com</strong></label></div>
 <div class="card"><label><input type="radio" name="domain" value="other"> I’d like a different domain (type below):</label>
@@ -223,7 +223,8 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 <p class="meta">Brand kit and landing page.</p>
 <ul><li>Choose one of three existing concepts — primary, horizontal, stacked, and icon layouts in full color and black &amp; white</li><li>Transparent PNGs, SVGs, editable final logo files, and a one-page brand guide (HEX + type)</li><li>Same landing page as Option A; same revision structure (2 branding rounds + 2 page rounds)</li></ul></label></div>
 </fieldset>
-<p class="meta" style="margin-top:14px">Target completion <strong>December 27, 2026</strong> depends on prompt acceptance, your materials, domain registration (if approved), feedback within <strong>two business days</strong>, final approval, and payment.</p>
+<p class="meta" style="margin-top:14px">Either package includes <strong>90 days of hosting</strong>. Domain (<strong>comfortablegrowthsolutions.com</strong>) is <strong>billed separately at cost</strong>, estimated <strong>$11.99</strong> for year one and <strong>$22.99/year</strong> after, <strong>only with your written approval</strong>.</p>
+<p class="meta" style="margin-top:8px">Target completion <strong>December 27, 2026</strong> depends on prompt acceptance, your materials, domain registration (if approved), feedback within <strong>two business days</strong>, final approval, and payment.</p>
 </section>
 
 <section class="step" id="step-agreement">
@@ -286,8 +287,8 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 <details>
 <summary>5. Domain and hosting</summary>
 <div class="terms-body">
-<p>Domain charges are <strong>separate</strong> and require <strong>written approval before purchase</strong>. With approval, OTV may register <strong>comfortablegrowthsolutions.com</strong> through SiteGround at cost (about <strong>$11.99</strong> year one, <strong>$22.99/year</strong> thereafter, subject to availability and provider pricing). You pay renewals and receive ownership and management access when applicable charges are paid. <strong>Signing alone does not authorize domain purchase.</strong></p>
-<p>SiteGround hosting is included for <strong>90 calendar days</strong> after launch (not ongoing edits, maintenance, unlimited revisions, or technical support). OTV will contact you before that period ends. Continued hosting or support requires a separate written agreement.</p>
+<p>Domain charges are <strong>separate</strong> and require <strong>written approval before purchase</strong>. Estimated pricing is <strong>$11.99</strong> for year one and <strong>$22.99 per year</strong> thereafter, <strong>at cost</strong>. SiteGround hosting is included for <strong>90 calendar days</strong> after launch. The Scope of Work sets out registration, renewal, hosting, and transfer details. <strong>Signing alone does not authorize domain purchase.</strong></p>
+<p>Hosting does not include ongoing edits, maintenance, unlimited revisions, or technical support. OTV will contact you before the 90-day period ends. Continued hosting or support requires a separate written agreement.</p>
 </div>
 </details>
 <details>
@@ -386,7 +387,7 @@ function labelStyle(v){
 }
 function labelDomain(){
   const d=val('domain');
-  if(d==='yes')return'comfortablegrowthsolutions.com (confirmed)';
+  if(d==='yes')return'comfortablegrowthsolutions.com (confirmed) — billed separately at cost; est. $11.99 year one, $22.99/year after, with written approval';
   if(d==='other'){const o=$('#domain_other').value.trim();return o||'(other domain — please specify)'}
   return'(not selected)';
 }
