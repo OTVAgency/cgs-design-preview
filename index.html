@@ -218,10 +218,10 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 <fieldset class="options cols-2">
 <div class="card"><label><input type="radio" name="package" value="A"> <h3>Option A — $250 total</h3>
 <p class="meta">Logo and landing page.</p>
-<ul><li>Choose one of three existing logo concepts — two transparent PNGs (primary full logo + standalone icon)</li><li>One responsive Elevation landing page (layout A, B, or C) introducing three services</li><li>Two revision rounds on branding together; two separate rounds on the page</li></ul></label></div>
+<ul><li>Choose one of three existing logo concepts — two transparent PNGs (primary full logo + standalone icon)</li><li>One responsive Elevation landing page (layout A, B, or C) introducing three services</li><li>Two revision rounds on branding together; two separate rounds on the page</li><li>Invoice on completion; payment due within <strong>30 calendar days</strong> (PayPal or Cash App)</li></ul></label></div>
 <div class="card"><label><input type="radio" name="package" value="B"> <h3>Option B — $450 total</h3>
 <p class="meta">Brand kit and landing page.</p>
-<ul><li>Choose one of three existing concepts — primary, horizontal, stacked, and icon layouts in full color and black &amp; white</li><li>Transparent PNGs, SVGs, editable final logo files, and a one-page brand guide (HEX + type)</li><li>Same landing page as Option A; same revision structure (2 branding rounds + 2 page rounds)</li></ul></label></div>
+<ul><li>Choose one of three existing concepts — primary, horizontal, stacked, and icon layouts in full color and black &amp; white</li><li>Transparent PNGs, SVGs, editable final logo files, and a one-page brand guide (HEX + type)</li><li>Same landing page as Option A; same revision structure (2 branding rounds + 2 page rounds)</li><li>Invoice on completion; payment due within <strong>30 calendar days</strong> (PayPal or Cash App)</li></ul></label></div>
 </fieldset>
 <p class="meta" style="margin-top:14px">Either package includes <strong>90 days of hosting</strong>. Domain (<strong>comfortablegrowthsolutions.com</strong>) is <strong>billed separately at cost</strong>, estimated <strong>$11.99</strong> for year one and <strong>$22.99/year</strong> after, <strong>only with your written approval</strong>.</p>
 <p class="meta" style="margin-top:8px">Target completion <strong>December 27, 2026</strong> depends on prompt acceptance, your materials, domain registration (if approved), feedback within <strong>two business days</strong>, final approval, and payment.</p>
@@ -266,7 +266,7 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 <details>
 <summary>2. Payment and release</summary>
 <div class="terms-body">
-<p>OTV invoices your package total when work is complete and presented for final review. Pay via <strong>PayPal</strong> or <strong>Cash App</strong> within <strong>seven calendar days</strong> of the invoice date. <strong>No late fees.</strong> OTV may pause work or delivery while payment is outstanding.</p>
+<p>OTV invoices your package total when work is complete and presented for final review. Pay via <strong>PayPal</strong> or <strong>Cash App</strong> within <strong>30 calendar days</strong> of the invoice date. <strong>No late fees.</strong> OTV may pause work or delivery while payment is outstanding.</p>
 <p>Production files, project rights, and site administrator access follow <strong>full payment</strong>. Launch requires full payment and <strong>separate written approval</strong> (a clear “Approved” by email or text counts).</p>
 </div>
 </details>
@@ -450,7 +450,7 @@ function buildAgreementSummary(g){
 Signed name: ${g.sign_name}
 Business legal name: ${g.sign_business||'(not provided)'}
 Scope: ${g.package&&PKG_SCOPE[g.package]?PKG_SCOPE[g.package]:labelPackage(g.package)}
-Payment: OTV invoices on completion; due within 7 days (PayPal or Cash App); no deposit; release after full payment`;
+Payment: OTV invoices on completion; due within 30 calendar days (PayPal or Cash App); no deposit; release after full payment`;
   return'Agreement: in progress (complete Step 7 sign)';
 }
 function buildSummary(){
