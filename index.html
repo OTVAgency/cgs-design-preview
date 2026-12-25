@@ -125,6 +125,8 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 .sig-pad canvas{display:block;width:100%;height:160px;cursor:crosshair}
 .sig-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .sig-hint{font-size:13px;color:#5c677a;margin:0 0 8px}
+.sig-error{margin:10px 0 0;padding:10px 12px;font-size:14px;font-weight:600;color:#8f1d1d;background:#fdecec;border:1px solid #f0b4b4;border-radius:8px}
+.sig-error[hidden]{display:none}
 .sign-ok{font-size:14px;color:#0d5c2e;background:#ecf9f0;border:1px solid #b8e6c8;border-radius:8px;padding:10px 14px;margin-top:12px;display:none}
 .step-confirm{font-size:17px;color:#152026;background:#ecf9f0;border:1px solid #b8e6c8;border-radius:10px;padding:16px 18px;margin:0 0 16px;line-height:1.45}
 .step-fallback{font-size:14px;color:#4a5568;margin-top:14px;padding:12px 14px;background:#fff8e6;border:1px solid #ecd89a;border-radius:8px}
@@ -327,6 +329,7 @@ input[readonly]{background:#f0f3f8;color:#4a5568}
 <div class="sig-actions">
 <button type="button" class="btn" id="sig-clear">Clear / redo signature</button>
 </div>
+<p class="sig-error" id="sig-error" role="alert" hidden>Please draw your signature on the pad above before submitting.</p>
 </div>
 <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:600"><input type="checkbox" id="sign_agree" name="sign_agree" style="margin-top:4px;width:auto"> I agree to the Scope of Work and Services Agreement above.</label>
 <div class="actions">
@@ -444,17 +447,19 @@ function updatePdfUi(){
     frame.src=nextSrc;
   }
 }
-function buildAgreementSummary(g){
-  if(!g.signed_at&&!g.sign_agree)return'Agreement: not yet signed';
-  if(g.signed_at)return`Agreement: signed ${g.signed_at}
+function buildAgreementSummary(g,signedAtOverride){
+  const signedAt=g.signed_at||signedAtOverride||'';
+  if(!signedAt&&!g.sign_agree)return'Agreement: not yet signed';
+  if(signedAt)return`Agreement: signed ${signedAt}
 Signed name: ${g.sign_name}
 Business legal name: ${g.sign_business||'(not provided)'}
 Scope: ${g.package&&PKG_SCOPE[g.package]?PKG_SCOPE[g.package]:labelPackage(g.package)}
 Payment: OTV invoices on completion; due within 30 calendar days (PayPal or Cash App); no deposit; release after full payment`;
   return'Agreement: in progress (complete Step 7 sign)';
 }
-function buildSummary(){
+function buildSummary(opts){
   const g=gather();
+  const signedAtOverride=opts&&opts.signedAt;
   return`Comfortable Growth Solutions — choices from Norman Harris
 
 Logo: ${labelLogo(g.logo)}
@@ -475,7 +480,7 @@ ${g.service_notes||'(none)'}
 
 Package: ${labelPackage(g.package)}
 
-${buildAgreementSummary(g)}
+${buildAgreementSummary(g,signedAtOverride)}
 
 ---
 Target completion December 27, 2026 (materials, domain approval if requested, feedback within 2 business days, payment).
@@ -562,8 +567,26 @@ function applyState(st){
   if(st.sign_agree)$('#sign_agree').checked=true;
   if(st.signed_at){window.__cgsSignedAt=st.signed_at;$('#sign-ok').style.display='block';$('#sign-ok').textContent='Signed on '+st.signed_at+'. You can generate again if you change choices.';}
 }
-const sigCanvas=$('#sig-canvas'),sigCtx=sigCanvas.getContext('2d');
-let sigDrawing=false,sigEmpty=true;
+const sigCanvas=$('#sig-canvas'),sigCtx=sigCanvas.getContext('2d'),sigErrorEl=$('#sig-error');
+let sigDrawing=false,sigHadStroke=false,sigPointerId=null;
+function signatureHasInk(){
+  const w=sigCanvas.width,h=sigCanvas.height;
+  if(!w||!h)return false;
+  const data=sigCtx.getImageData(0,0,w,h).data;
+  for(let i=3;i<data.length;i+=4){if(data[i]>12)return true}
+  return false;
+}
+function syncSignatureState(){
+  sigHadStroke=signatureHasInk();
+  if(sigHadStroke&&sigErrorEl)sigErrorEl.hidden=true;
+}
+function showSignatureRequired(){
+  if(sigErrorEl){
+    sigErrorEl.hidden=false;
+    sigErrorEl.textContent='Please draw your signature on the pad above before submitting.';
+  }
+  sigCanvas.parentElement.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 function sigResize(){
   const r=sigCanvas.parentElement.getBoundingClientRect();
   const ratio=window.devicePixelRatio||1;
@@ -573,18 +596,52 @@ function sigResize(){
   sigCtx.setTransform(1,0,0,1,0,0);
   sigCtx.scale(ratio,ratio);
   sigCtx.lineWidth=2;sigCtx.lineCap='round';sigCtx.strokeStyle='#152026';
+  syncSignatureState();
 }
 function sigPos(e){
   const rect=sigCanvas.getBoundingClientRect();
-  const t=e.touches?e.touches[0]:e;
+  const t=e.touches&&e.touches.length?e.touches[0]:e;
   return{x:t.clientX-rect.left,y:t.clientY-rect.top};
 }
-function sigStart(e){e.preventDefault();sigDrawing=true;sigEmpty=false;const p=sigPos(e);sigCtx.beginPath();sigCtx.moveTo(p.x,p.y)}
-function sigMove(e){if(!sigDrawing)return;e.preventDefault();const p=sigPos(e);sigCtx.lineTo(p.x,p.y);sigCtx.stroke()}
-function sigEnd(){sigDrawing=false}
-sigCanvas.addEventListener('mousedown',sigStart);sigCanvas.addEventListener('mousemove',sigMove);window.addEventListener('mouseup',sigEnd);
-sigCanvas.addEventListener('touchstart',sigStart,{passive:false});sigCanvas.addEventListener('touchmove',sigMove,{passive:false});sigCanvas.addEventListener('touchend',sigEnd);
-$('#sig-clear').onclick=()=>{sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height);sigEmpty=true};
+function sigStart(e){
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(sigPointerId!=null)return;
+  e.preventDefault();
+  sigPointerId=e.pointerId;
+  sigDrawing=true;
+  sigCanvas.setPointerCapture(e.pointerId);
+  const p=sigPos(e);
+  sigCtx.beginPath();
+  sigCtx.moveTo(p.x,p.y);
+}
+function sigMove(e){
+  if(!sigDrawing||e.pointerId!==sigPointerId)return;
+  e.preventDefault();
+  const p=sigPos(e);
+  sigCtx.lineTo(p.x,p.y);
+  sigCtx.stroke();
+  syncSignatureState();
+}
+function sigEnd(e){
+  if(e&&e.pointerId!=null&&e.pointerId!==sigPointerId)return;
+  sigDrawing=false;
+  if(sigPointerId!=null){try{sigCanvas.releasePointerCapture(sigPointerId)}catch{}}
+  sigPointerId=null;
+  syncSignatureState();
+}
+sigCanvas.addEventListener('pointerdown',sigStart);
+sigCanvas.addEventListener('pointermove',sigMove);
+sigCanvas.addEventListener('pointerup',sigEnd);
+sigCanvas.addEventListener('pointercancel',sigEnd);
+sigCanvas.addEventListener('lostpointercapture',sigEnd);
+$('#sig-clear').onclick=()=>{
+  sigCtx.save();
+  sigCtx.setTransform(1,0,0,1,0,0);
+  sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height);
+  sigCtx.restore();
+  sigHadStroke=false;
+  if(sigErrorEl)sigErrorEl.hidden=true;
+};
 async function buildSignedPdf(g){
   const paths=pdfPathsForPackage(g.package);
   if(!paths)throw new Error('Select package A or B first');
@@ -611,7 +668,7 @@ async function buildSignedPdf(g){
   signPage.drawImage(img,{x:anchors.sig.x,y:anchors.sig.y,width:anchors.sig.w,height:anchors.sig.h});
   signPage.drawText(signedAt,{x:anchors.date.x,y:anchors.date.y,size:anchors.date.size,font,color:ink});
   const sumPage=merged.addPage([612,792]);
-  const summary=buildSummary();
+  const summary=buildSummary({signedAt:signedAt});
   let y=740;
   sumPage.drawText('Selections summary',{x:50,y,size:16,font:bold,color:ink});
   y-=10;
@@ -638,7 +695,7 @@ async function submitSigned(){
   if(!g.package){$('#status').textContent='Choose package A or B in Step 5 first.';return}
   if(!g.sign_name){$('#status').textContent='Enter your full legal name in Step 7.';return}
   if(!$('#sign_agree').checked){$('#status').textContent='Check the agreement box in Step 7.';return}
-  if(sigEmpty){$('#status').textContent='Draw your signature on the pad.';return}
+  if(!signatureHasInk()){showSignatureRequired();$('#status').textContent='Draw your signature on the pad before submitting.';return}
   g.sign_name=intakeSignerName(g.sign_name);
   $('#sign_name').value=g.sign_name;
   $('#sign-submit').disabled=true;$('#status').textContent='Building signed PDF…';
